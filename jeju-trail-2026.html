@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>제주 트레일 러닝 2026 × Patagonia</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --stone:   #1C1A18;
+      --earth:   #3D2B1F;
+      --moss:    #2E4B2E;
+      --sage:    #5C7A5C;
+      --mist:    #A8B8A0;
+      --sand:    #D6C9B0;
+      --cream:   #F5F0E8;
+      --white:   #FFFFFF;
+      --patagonia: #4A7C59;
+      --accent:  #C8503A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', sans-serif;
+      background: var(--cream);
+      color: var(--stone);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      transition: background 0.4s, backdrop-filter 0.4s;
+    }
+
+    nav.scrolled {
+      background: rgba(28, 26, 24, 0.92);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .nav-logo-main {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .nav-logo-sub {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      color: rgba(255,255,255,0.55);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--patagonia);
+      border: none;
+      border-radius: 4px;
+      padding: 9px 20px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover { background: #3a6647; }
+
+    /* ── SECTION 1: HERO ── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 640px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(28,26,24,0.25) 0%, rgba(28,26,24,0.65) 60%, rgba(28,26,24,0.88) 100%),
+        url('https://images.unsplash.com/photo-1551632811-561732d1e306?w=1800&q=80') center/cover no-repeat;
+    }
+
+    /* Jeju-feel overlay gradient */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(46,75,46,0.3) 0%, transparent 60%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 80px 90px;
+      max-width: 900px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--mist);
+      margin-bottom: 24px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--mist);
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 5.5vw, 72px);
+      font-weight: 900;
+      line-height: 1.12;
+      color: var(--white);
+      letter-spacing: -1px;
+      margin-bottom: 22px;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--mist);
+    }
+
+    .hero-sub {
+      font-size: clamp(14px, 1.6vw, 17px);
+      font-weight: 400;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.72);
+      max-width: 560px;
+      margin-bottom: 40px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 44px;
+    }
+
+    .hero-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: rgba(255,255,255,0.85);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      right: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .hero-scroll span {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      writing-mode: vertical-rl;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50%       { transform: scaleY(0.6); opacity: 0.4; }
+    }
+
+    /* ── SECTION 2: HIGHLIGHT & CTA ── */
+    #highlight {
+      background: var(--stone);
+      padding: 120px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .highlight-video {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 16/10;
+      background: #2a2826;
+      cursor: pointer;
+    }
+
+    .highlight-video img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.7;
+      transition: opacity 0.3s;
+    }
+
+    .highlight-video:hover img { opacity: 0.85; }
+
+    .play-btn {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 72px; height: 72px;
+      background: rgba(255,255,255,0.92);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .highlight-video:hover .play-btn {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: var(--white);
+    }
+
+    .play-btn svg { margin-left: 4px; }
+
+    .highlight-text .section-eyebrow {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .highlight-text .section-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--sage);
+    }
+
+    .highlight-text h2 {
+      font-size: clamp(24px, 3vw, 38px);
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--white);
+      letter-spacing: -0.5px;
+      margin-bottom: 24px;
+    }
+
+    .highlight-text p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 36px;
+    }
+
+    .stat-row {
+      display: flex;
+      gap: 36px;
+      margin-bottom: 40px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-num {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.5px;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      border-radius: 6px;
+      padding: 14px 28px;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--patagonia);
+      color: var(--white);
+    }
+
+    .btn-primary:hover { background: #3a6647; transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.4);
+    }
+
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.06); }
+
+    .btn-dark {
+      background: var(--stone);
+      color: var(--white);
+    }
+
+    .btn-dark:hover { background: #2c2a28; transform: translateY(-1px); }
+
+    .btn svg { flex-shrink: 0; }
+
+    /* ── SECTION 3: COURSES ── */
+    #courses {
+      padding: 120px 80px;
+      background: var(--cream);
+    }
+
+    .section-header {
+      margin-bottom: 64px;
+    }
+
+    .section-header .eyebrow {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-header .eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: var(--sage);
+    }
+
+    .section-header h2 {
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 900;
+      color: var(--stone);
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      font-size: 16px;
+      color: #6b6660;
+      max-width: 480px;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .course-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid #e6e0d8;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(28,26,24,0.14);
+    }
+
+    .course-card-img {
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .course-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .course-card:hover .course-card-img img { transform: scale(1.04); }
+
+    .course-label {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-radius: 100px;
+      padding: 5px 12px;
+    }
+
+    .course-label.easy   { background: #E8F5E9; color: #2E7D32; }
+    .course-label.medium { background: #FFF3E0; color: #E65100; }
+    .course-label.hard   { background: #FDECEA; color: #C62828; }
+
+    .course-body { padding: 24px; }
+
+    .course-dist {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--stone);
+      letter-spacing: -1.5px;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .course-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--patagonia);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .course-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #6b6660;
+      margin-bottom: 18px;
+    }
+
+    .difficulty-bar {
+      height: 3px;
+      background: #EDE8E0;
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .difficulty-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: var(--patagonia);
+    }
+
+    .difficulty-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #9e9890;
+      letter-spacing: 0.5px;
+      margin-top: 8px;
+    }
+
+    /* ── SECTION 4: REGISTRATION ── */
+    #registration {
+      background: var(--moss);
+      padding: 120px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    #registration .section-header .eyebrow { color: var(--mist); }
+    #registration .section-header .eyebrow::before { background: var(--mist); }
+    #registration .section-header h2 { color: var(--white); }
+    #registration .section-header p { color: rgba(255,255,255,0.6); }
+
+    .reg-benefits {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .reg-benefit {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .reg-benefit-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .reg-benefit-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+
+    .reg-benefit-text span {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.5;
+    }
+
+    .reg-eco-note {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 36px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+    }
+
+    .reg-eco-note strong { color: var(--mist); }
+
+    .reg-form-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 40px 36px;
+    }
+
+    .reg-form-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--stone);
+      margin-bottom: 8px;
+    }
+
+    .reg-deadline {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #9e9890;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      background: #f5f0e8;
+      border: 1.5px solid transparent;
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--stone);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--patagonia);
+      background: var(--white);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 22px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--white);
+      background: var(--patagonia);
+      border: none;
+      border-radius: 8px;
+      padding: 14px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .form-submit:hover { background: #3a6647; transform: translateY(-1px); }
+
+    /* ── SECTION 5: GALLERY ── */
+    #gallery {
+      padding: 120px 80px;
+      background: var(--cream);
+    }
+
+    .gallery-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 260px 200px;
+      gap: 12px;
+    }
+
+    .gallery-item {
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(28,26,24,0.6) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-hashtag {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 0.5px;
+    }
+
+    .gallery-share-cta {
+      margin-top: 32px;
+      text-align: center;
+    }
+
+    .gallery-share-cta p {
+      font-size: 15px;
+      color: #6b6660;
+      margin-bottom: 16px;
+    }
+
+    /* ── SECTION 6: PARTNERS ── */
+    #partners {
+      background: var(--stone);
+      padding: 100px 80px;
+    }
+
+    #partners .section-header { margin-bottom: 56px; }
+    #partners .section-header .eyebrow { color: var(--sage); }
+    #partners .section-header .eyebrow::before { background: var(--sage); }
+    #partners .section-header h2 { color: var(--white); }
+    #partners .section-header p { color: rgba(255,255,255,0.55); }
+
+    .partners-row {
+      margin-bottom: 48px;
+    }
+
+    .partners-row-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 20px;
+    }
+
+    .partners-logos {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .partner-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 14px 22px;
+      transition: background 0.2s;
+    }
+
+    .partner-logo:hover { background: rgba(255,255,255,0.1); }
+
+    .partner-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .partner-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .partner-placeholder {
+      border: 1.5px dashed rgba(255,255,255,0.15);
+      border-radius: 10px;
+      padding: 14px 28px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.5px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #141210;
+      padding: 48px 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .footer-brand span { color: var(--sage); }
+
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0,0,0,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal-box {
+      background: var(--stone);
+      border-radius: 16px;
+      padding: 48px;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      transform: translateY(20px);
+      transition: transform 0.3s;
+    }
+
+    .modal-overlay.open .modal-box { transform: translateY(0); }
+
+    .modal-icon { font-size: 48px; margin-bottom: 16px; }
+
+    .modal-box h3 {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .modal-box p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .modal-close {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      background: var(--patagonia);
+      border: none;
+      border-radius: 8px;
+      padding: 12px 28px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover { background: #3a6647; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+
+      #hero .hero-content { padding: 0 24px 72px; }
+      .hero-scroll { right: 24px; }
+
+      #highlight,
+      #registration {
+        grid-template-columns: 1fr;
+        padding: 80px 24px;
+        gap: 48px;
+      }
+
+      #courses { padding: 80px 24px; }
+      .courses-grid { grid-template-columns: 1fr; }
+
+      #gallery { padding: 80px 24px; }
+      .gallery-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+      }
+      .gallery-item:first-child { grid-column: span 2; grid-row: span 1; height: 240px; }
+
+      #partners { padding: 80px 24px; }
+      footer { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="mainNav">
+  <div class="nav-logo">
+    <div class="nav-logo-main">Jeju Trail 2026</div>
+    <div class="nav-logo-sub">× Patagonia Korea</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#highlight">소개</a></li>
+    <li><a href="#courses">코스</a></li>
+    <li><a href="#registration">신청</a></li>
+    <li><a href="#gallery">갤러리</a></li>
+    <li><a href="#partners">파트너</a></li>
+  </ul>
+  <button class="nav-cta" onclick="scrollToReg()">참가 신청</button>
+</nav>
+
+<!-- ── SECTION 1: HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Patagonia × 제주 트레일 러닝 2026</div>
+    <h1 class="hero-title">
+      지구를 향한 발걸음,<br>
+      <em>제주의 숨을</em> 마시다.
+    </h1>
+    <p class="hero-sub">
+      포장된 도로를 벗어나 거친 흙과 바람 속으로.<br>
+      우리가 달리는 이유는 기록이 아니라 오직 자연입니다.
+    </p>
+    <div class="hero-badges">
+      <span class="hero-badge">10K · 36K · 100K</span>
+      <span class="hero-badge">2026.10.03 제주</span>
+      <span class="hero-badge">곶자왈 &amp; 한라산</span>
+    </div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;">
+      <a href="#registration" class="btn btn-primary">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M2 7h10M8 3l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        2026 여정 함께하기
+      </a>
+      <a href="#courses" class="btn btn-outline">코스 알아보기</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ── SECTION 2: HIGHLIGHT & CTA ── -->
+<section id="highlight">
+  <div class="highlight-video" onclick="openModal()">
+    <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=900&q=80" alt="Jeju Trail highlight" />
+    <div class="play-btn">
+      <svg width="20" height="22" viewBox="0 0 20 22" fill="none">
+        <path d="M2 1.5L18 11 2 20.5V1.5Z" fill="#1C1A18"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="highlight-text reveal">
+    <div class="section-eyebrow">Highlight 2025</div>
+    <h2>기록보다 깊은 기억,<br>거친 숨소리가 들리는 순간</h2>
+    <div class="stat-row">
+      <div class="stat-item">
+        <span class="stat-num">1,200</span>
+        <span class="stat-label">참가 러너</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">3</span>
+        <span class="stat-label">코스 클래스</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">98%</span>
+        <span class="stat-label">재참가 의향</span>
+      </div>
+    </div>
+    <p>
+      작년 한 해, 1,200명의 러너가 제주 곶자왈과 오름에서 자신만의 한계를 마주했습니다.
+      숨이 턱 끝까지 차오를 때 비로소 들리는 숲의 목소리, 그리고 발바닥에 닿는 대지의 감각.
+      어제의 감동이 내일의 발걸음이 되는 이 특별한 여정에 당신을 초대합니다.
+    </p>
+    <a href="#registration" class="btn btn-outline">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M2 7h10M8 3l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      2026 여정 함께하기
+    </a>
+  </div>
+</section>
+
+<!-- ── SECTION 3: COURSES ── -->
+<section id="courses">
+  <div class="section-header reveal">
+    <div class="eyebrow">Explore Your Limit</div>
+    <h2>자신의 속도로<br>제주의 자연을 탐험하세요.</h2>
+    <p>세 가지 코스, 하나의 자연. 당신의 수준에 맞는 여정을 선택하세요.</p>
+  </div>
+
+  <div class="courses-grid">
+
+    <div class="course-card reveal" style="transition-delay:0s">
+      <div class="course-card-img">
+        <img src="https://images.unsplash.com/photo-1511688878353-3a2f5be94cd7?w=600&q=80" alt="10K Eco Run" />
+        <div class="course-label easy">난이도 하</div>
+      </div>
+      <div class="course-body">
+        <div class="course-dist">10K</div>
+        <div class="course-name">Eco Run</div>
+        <p class="course-desc">완만한 평원과 아름다운 곶자왈 숲길을 따라 달리는 힐링 코스. 누구나 즐겁게 참여 가능합니다.</p>
+        <div class="difficulty-bar"><div class="difficulty-fill" style="width:25%;background:#2E7D32;"></div></div>
+        <div class="difficulty-label">입문자 추천 · 5~6시간 완주 목표</div>
+      </div>
+    </div>
+
+    <div class="course-card reveal" style="transition-delay:0.1s">
+      <div class="course-card-img">
+        <img src="https://images.unsplash.com/photo-1533240332313-0db49b459ad6?w=600&q=80" alt="36K Oreum Challenge" />
+        <div class="course-label medium">난이도 중</div>
+      </div>
+      <div class="course-body">
+        <div class="course-dist">36K</div>
+        <div class="course-name">Oreum Challenge</div>
+        <p class="course-desc">제주의 거친 오름들을 정복하며 탁 트인 바다를 조망하는 다이나믹 코스. 지구력과 도전 정신이 필요합니다.</p>
+        <div class="difficulty-bar"><div class="difficulty-fill" style="width:60%;background:#E65100;"></div></div>
+        <div class="difficulty-label">중급자 · 10~14시간 완주 목표</div>
+      </div>
+    </div>
+
+    <div class="course-card reveal" style="transition-delay:0.2s">
+      <div class="course-card-img">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80" alt="100K The Ultimate Halla" />
+        <div class="course-label hard">난이도 상</div>
+      </div>
+      <div class="course-body">
+        <div class="course-dist">100K</div>
+        <div class="course-name">The Ultimate Halla</div>
+        <p class="course-desc">한라산의 능선을 따라 낮과 밤을 온전히 달리는 트레일 러닝의 정점. 한계를 뛰어넘는 숙련된 러너를 위한 구간입니다.</p>
+        <div class="difficulty-bar"><div class="difficulty-fill" style="width:95%;background:#C62828;"></div></div>
+        <div class="difficulty-label">최상급자 · 24~30시간 완주 목표</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SECTION 4: REGISTRATION ── -->
+<section id="registration">
+  <div>
+    <div class="section-header reveal">
+      <div class="eyebrow">Registration</div>
+      <h2>지금, 자연의<br>일부가 될 시간</h2>
+      <p>2026년 5월 1일부터 선착순 접수를 시작합니다.</p>
+    </div>
+
+    <div class="reg-benefits reveal">
+      <div class="reg-benefit">
+        <div class="reg-benefit-icon">👕</div>
+        <div class="reg-benefit-text">
+          <strong>파타고니아 공식 티셔츠</strong>
+          <span>리사이클 소재로 제작된 공식 대회 티셔츠</span>
+        </div>
+      </div>
+      <div class="reg-benefit">
+        <div class="reg-benefit-icon">🏅</div>
+        <div class="reg-benefit-text">
+          <strong>친환경 완주 메달</strong>
+          <span>재활용 금속으로 제작된 기념 메달</span>
+        </div>
+      </div>
+      <div class="reg-benefit">
+        <div class="reg-benefit-icon">🥗</div>
+        <div class="reg-benefit-text">
+          <strong>로컬 푸드 팩</strong>
+          <span>제주의 제철 식재료를 담은 특별 패키지</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reg-eco-note reveal">
+      🌿 <strong>기부 캠페인</strong><br>
+      참가비의 일부는 제주 환경 보전 기금으로 전달되어 우리가 달린 길을 지키는 데 사용됩니다.
+    </div>
+  </div>
+
+  <div class="reg-form-card reveal">
+    <h3>참가 신청하기</h3>
+    <div class="reg-deadline">
+      ⏰ 접수 기간: 2026.05.01 ~ 선착순 마감
+    </div>
+
+    <form onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>이름</label>
+          <input type="text" placeholder="홍길동" required />
+        </div>
+        <div class="form-group">
+          <label>생년월일</label>
+          <input type="date" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>이메일</label>
+        <input type="email" placeholder="hello@example.com" required />
+      </div>
+      <div class="form-group">
+        <label>연락처</label>
+        <input type="tel" placeholder="010-0000-0000" required />
+      </div>
+      <div class="form-group">
+        <label>참가 코스 선택</label>
+        <select required>
+          <option value="">코스를 선택하세요</option>
+          <option value="10k">10K — Eco Run (입문)</option>
+          <option value="36k">36K — Oreum Challenge (중급)</option>
+          <option value="100k">100K — The Ultimate Halla (최상급)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>티셔츠 사이즈</label>
+        <select required>
+          <option value="">사이즈를 선택하세요</option>
+          <option>XS</option>
+          <option>S</option>
+          <option>M</option>
+          <option>L</option>
+          <option>XL</option>
+          <option>XXL</option>
+        </select>
+      </div>
+      <button type="submit" class="form-submit">➔ 지금 참가 신청하기</button>
+    </form>
+  </div>
+</section>
+
+<!-- ── SECTION 5: GALLERY ── -->
+<section id="gallery">
+  <div class="gallery-header">
+    <div class="reveal">
+      <div class="section-header" style="margin-bottom:0;">
+        <div class="eyebrow">#JejuTrail2026</div>
+        <h2>땀방울과 흙먼지,<br>그리고 우리가 나눈 웃음들</h2>
+        <p>여러분이 기록한 제주의 순간을 공유해 주세요.</p>
+      </div>
+    </div>
+    <a href="#" class="btn btn-dark reveal">Instagram 보기 →</a>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1623091410901-00e2d268901f?w=800&q=80" alt="Trail running" />
+      <div class="gallery-overlay"><span class="gallery-hashtag">#JejuTrail2025</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1571008887538-b36bb32f4571?w=600&q=80" alt="Jeju trail" />
+      <div class="gallery-overlay"><span class="gallery-hashtag">#오름런</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=600&q=80" alt="Trail shoes" />
+      <div class="gallery-overlay"><span class="gallery-hashtag">#곶자왈</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?w=600&q=80" alt="Jeju nature" />
+      <div class="gallery-overlay"><span class="gallery-hashtag">#한라산</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?w=600&q=80" alt="Sunrise run" />
+      <div class="gallery-overlay"><span class="gallery-hashtag">#새벽런</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1502224562085-639556652f33?w=600&q=80" alt="Community" />
+      <div class="gallery-overlay"><span class="gallery-hashtag">#러닝크루</span></div>
+    </div>
+  </div>
+
+  <div class="gallery-share-cta reveal" style="margin-top:40px;">
+    <p>카메라에 담긴 찰나의 열정, 우리가 제주를 사랑하는 방식입니다.</p>
+    <a href="#" class="btn btn-dark">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <rect x="1" y="1" width="12" height="12" rx="3" stroke="white" stroke-width="1.5"/>
+        <circle cx="7" cy="7" r="2.5" stroke="white" stroke-width="1.5"/>
+        <circle cx="10.5" cy="3.5" r="0.75" fill="white"/>
+      </svg>
+      #JejuTrail2026 공유하기
+    </a>
+  </div>
+</section>
+
+<!-- ── SECTION 6: PARTNERS ── -->
+<section id="partners">
+  <div class="section-header reveal">
+    <div class="eyebrow">Partners</div>
+    <h2>자연을 위해 연대하는<br>파트너들</h2>
+    <p>지속 가능한 미래를 위해 파타고니아와 뜻을 함께하는 파트너입니다.</p>
+  </div>
+
+  <div class="partners-row reveal">
+    <div class="partners-row-label">주최 / 주관</div>
+    <div class="partners-logos">
+      <div class="partner-logo">
+        <div class="partner-icon" style="background:#4A7C59;">P</div>
+        <span class="partner-name">Patagonia Korea</span>
+      </div>
+      <div class="partner-logo">
+        <div class="partner-icon" style="background:#0055A4;">제</div>
+        <span class="partner-name">제주특별자치도</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="partners-row reveal">
+    <div class="partners-row-label">협력 기관</div>
+    <div class="partners-logos">
+      <div class="partner-logo">
+        <div class="partner-icon" style="background:#E8344E;">관</div>
+        <span class="partner-name">제주관광공사</span>
+      </div>
+      <div class="partner-logo">
+        <div class="partner-icon" style="background:#1B6CA8;">국</div>
+        <span class="partner-name">국립공원공단</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="partners-row reveal">
+    <div class="partners-row-label">후원</div>
+    <div class="partners-logos">
+      <div class="partner-placeholder">+ 파트너사 모집 중</div>
+      <div class="partner-placeholder">+ 파트너사 모집 중</div>
+      <div class="partner-placeholder">+ 파트너사 모집 중</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-brand">
+    Jeju Trail Running 2026 × <span>Patagonia</span>
+  </div>
+  <div class="footer-copy">
+    © 2026 Patagonia Korea. 우리는 고향 별을 구하기 위해 사업을 합니다.
+  </div>
+</footer>
+
+<!-- ── MODAL ── -->
+<div class="modal-overlay" id="modal" onclick="closeModalOnBg(event)">
+  <div class="modal-box">
+    <div class="modal-icon">🎬</div>
+    <h3>하이라이트 영상</h3>
+    <p>2025 제주 트레일 러닝 하이라이트 영상은<br>곧 공개될 예정입니다.<br>Instagram @jejutrail2026 을 팔로우해 주세요!</p>
+    <button class="modal-close" onclick="closeModal()">확인</button>
+  </div>
+</div>
+
+<!-- ── SUBMIT MODAL ── -->
+<div class="modal-overlay" id="submitModal" onclick="closeModalOnBg(event)">
+  <div class="modal-box">
+    <div class="modal-icon">🌿</div>
+    <h3>신청이 완료되었습니다!</h3>
+    <p>감사합니다. 입력하신 이메일로<br>접수 확인 안내를 드리겠습니다.<br>제주에서 함께 달려요!</p>
+    <button class="modal-close" onclick="closeSubmitModal()">닫기</button>
+  </div>
+</div>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealEls.forEach(el => observer.observe(el));
+
+  // Scroll to registration
+  function scrollToReg() {
+    document.getElementById('registration').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Video modal
+  function openModal() {
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Submit modal
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('submitModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    e.target.reset();
+  }
+
+  function closeSubmitModal() {
+    document.getElementById('submitModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeModalOnBg(e) {
+    if (e.target === e.currentTarget) {
+      e.currentTarget.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  // Keyboard close
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+      document.body.style.overflow = '';
+    }
+  });
+</script>
+</body>
+</html>
